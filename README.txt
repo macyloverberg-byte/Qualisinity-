@@ -1,0 +1,1 @@
+Qualisinity All Tools Pattern Studio\n\nEnthält Nano Banana/Gemini, Seedream 4.5, Kling, Higgsfield, Creative Fabrica, Stacked, ZenCreator, Civitai, PromptHero, Leonardo, Playground, Suno, Udio, RunComfy.\nVor Upload impressum.html anpassen.\n

@@ -1,0 +1,21 @@
+{
+  "name": "Qualisinity All Tools Pattern Studio",
+  "short_name": "Qualisinity",
+  "description": "AI Model Studio mit Nano Banana, Seedream, Kling, Higgsfield, Civitai, PromptHero und allen Tool-Workflows.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#050509",
+  "theme_color": "#050509",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

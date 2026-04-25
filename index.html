@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050509">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="stylesheet" href="style.css">
+<title>Qualisinity Pattern Studio</title>
+</head>
+<body>
+<main class="app">
+<nav class="nav">
+  <div class="brand"><div class="logo"></div><div>Qualisinity<br><span>All Tools Pattern Studio</span></div></div>
+  <div class="navActions"><button class="ghost" onclick="toggleTheme()">Light</button><button class="pill" onclick="openHelper()">Helper</button></div>
+</nav>
+
+<section class="hero">
+  <div>
+    <div class="badge">Nano Banana · Seedream · Kling · Higgsfield · Civitai · PromptHero · All Tools</div>
+    <h1>Wähle ein Muster. Baue dein Model. Öffne das beste Tool.</h1>
+    <p>Qualisinity ist jetzt ein sichtbarer Creator-Baukasten: Model-Muster, Style-Karten, PromptHero-artige Promptkarten, Tool-Suche und klare Workflows für Bild, Video, Musik, Flux/LoRA und Design.</p>
+    <div class="actions"><a class="btn primary" href="#patterns">Muster wählen</a><a class="btn secondary" href="#tools">Alle Tools</a><a class="btn secondary" href="#result">Prompt</a></div>
+  </div>
+  <div class="heroCard"><img src="assets/preview.png" alt="Qualisinity preview"></div>
+</section>
+
+<section id="patterns">
+  <div class="sectionHead"><h2>Model Muster</h2><p>Kachel wählen, dann Look, Content-Art und Tool verfeinern.</p></div>
+  <div class="patternGrid" id="patternGrid"></div>
+</section>
+
+<section id="mixer">
+  <div class="sectionHead"><h2>Creator Mixer</h2><p>Wie ein Baukasten: schnell klicken oder per Hand nachschärfen.</p></div>
+  <div class="mixer">
+    <div class="box">
+      <h3>Ausgewählt</h3>
+      <div id="selectedPreview" class="selectedPreview">Noch kein Muster gewählt</div>
+      <label>Extra Details</label>
+      <textarea id="extra" placeholder="z. B. blue eyes, soft smile, gold jewelry, cinematic rain, luxury apartment..."></textarea>
+    </div>
+    <div class="box">
+      <h3>Look</h3><div class="chipGrid" id="styleChips"></div>
+      <h3>Content</h3><div class="chipGrid" id="contentChips"></div>
+      <h3>Qualität</h3><div class="chipGrid" id="qualityChips"></div>
+    </div>
+  </div>
+</section>
+
+<section id="cards">
+  <div class="sectionHead"><h2>Prompt Karten</h2><p>Inspiration wie PromptHero: Karte anklicken und übernehmen.</p></div>
+  <div class="promptGrid" id="promptGrid"></div>
+</section>
+
+<section id="tools">
+  <div class="sectionHead"><h2>Alle Tools</h2><p>Suche oder filtere. Nichts öffnet sich automatisch in Masse.</p></div>
+  <div class="searchbar"><input id="toolSearch" placeholder="Suche: Nano, Seedream, Video, Musik, LoRA, Design..." oninput="renderTools()"><select id="toolFilter" onchange="renderTools()"><option value="all">Alle</option><option value="image">Image</option><option value="video">Video</option><option value="music">Musik</option><option value="creator">Creator</option><option value="lora">Flux/LoRA</option><option value="design">Design</option><option value="prompt">Prompt</option></select></div>
+  <div class="toolGrid" id="toolGrid"></div>
+</section>
+
+<section id="result">
+  <div class="sectionHead"><h2>Fertiger Prompt</h2><p>Kopieren, speichern oder gezielt ein Tool öffnen.</p></div>
+  <div class="work">
+    <div>
+      <div class="toolBadge" id="toolBadge">Empfohlen: Leonardo AI</div>
+      <textarea id="finalPrompt"></textarea>
+      <div class="actions"><button class="btn primary" onclick="buildPrompt()">Neu bauen</button><button class="btn secondary" onclick="copyPrompt()">Kopieren</button><button class="btn secondary" onclick="savePrompt()">Speichern</button></div>
+      <p id="status">Wähle ein Muster oder eine Prompt-Karte.</p>
+    </div>
+    <div>
+      <h3>Schnell öffnen</h3>
+      <div class="miniTools" id="quickTools"></div>
+    </div>
+  </div>
+</section>
+
+<section class="legal">
+  <h2>Sauber bleiben</h2>
+  <p>Qualisinity erstellt selbst keine Bilder, Videos oder Musik. Externe Anbieter erzeugen die Ergebnisse. Nutzung nur ab 18 Jahren.</p>
+  <div class="links"><a href="impressum.html">Impressum</a><a href="privacy.html">Datenschutz</a><a href="terms.html">Terms</a></div>
+</section>
+
+<footer>Qualisinity · All Tools Pattern Studio</footer>
+</main>
+
+<div class="helper closed" id="helper">
+  <div class="helperHead"><div><strong>Qualisinity Helper</strong><p>So nutzt du es.</p></div><button onclick="closeHelper()">Zu</button></div>
+  <p class="bot">1. Muster wählen. 2. Look klicken. 3. Prompt kopieren. 4. Passendes Tool öffnen: Nano/Gemini für Edit, Seedream für Qualität, Kling/Higgsfield für Video, Civitai für LoRA, Suno/Udio für Musik.</p>
+</div>
+<button class="helperButton" id="helperButton" onclick="openHelper()">Helper</button>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
